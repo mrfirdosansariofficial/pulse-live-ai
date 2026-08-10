@@ -1,0 +1,784 @@
+.header {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.left {
+  min-width: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.workspace {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.separator {
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   HOME / CURRENT PAGE
+   ========================================================================== */
+
+.currentPage {
+  display: inline-flex;
+  min-width: 64px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.currentPage:hover {
+  border-color: rgba(99, 91, 255, 0.38);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(99, 91, 255, 0.06),
+    var(--shadow-sm);
+}
+
+.currentPage:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.currentPage:focus-visible {
+  outline: 2px solid var(--color-primary-focus);
+  outline-offset: 2px;
+}
+
+/* Dark theme Home button */
+html.dark .currentPage {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+html.dark .currentPage:hover {
+  border-color: rgba(129, 120, 255, 0.45);
+  background: rgba(99, 91, 255, 0.14);
+  color: #a5b4fc;
+  box-shadow:
+    0 0 0 3px rgba(99, 91, 255, 0.08),
+    var(--shadow-sm);
+}
+
+html.dark .currentPage:active {
+  background: rgba(99, 91, 255, 0.2);
+}
+
+/* ==========================================================================
+   RIGHT HEADER
+   ========================================================================== */
+
+.right {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   SEARCH
+   ========================================================================== */
+
+.searchWrapper {
+  position: relative;
+  flex: 0 0 280px;
+  width: 280px;
+  min-width: 0;
+}
+
+.search {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  transition:
+    width var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+button.search {
+  cursor: pointer;
+}
+
+.search:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.searchWrapperOpen .search {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 3px var(--color-primary-soft),
+    var(--shadow-sm);
+}
+
+.searchWrapperOpen .search:hover {
+  border-color: var(--color-primary);
+}
+
+.searchWrapperOpen .search:focus-within {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px var(--color-primary-soft),
+    0 4px 14px rgba(99, 91, 255, 0.1);
+}
+
+.search:focus-visible,
+.iconButton:focus-visible,
+.profile:focus-visible,
+.filterButton:focus-visible,
+.profileMenuItem:focus-visible {
+  outline: 2px solid var(--color-primary-focus);
+  outline-offset: 2px;
+}
+
+.searchIcon {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+}
+
+.searchWrapperOpen .searchIcon {
+  color: var(--color-primary);
+}
+
+.searchText {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut {
+  display: inline-flex;
+  height: 24px;
+  min-width: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.searchInput:focus,
+.searchInput:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.searchInput::-webkit-search-cancel-button,
+.searchInput::-webkit-search-decoration {
+  display: none;
+}
+
+.searchInput::-ms-clear {
+  display: none;
+}
+
+.searchShortcutActive {
+  display: inline-flex;
+  width: auto;
+  min-width: 34px;
+  height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.searchShortcutActive:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   ICON BUTTONS
+   ========================================================================== */
+
+.iconButton {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.iconButton:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  transform: translateY(-1px);
+}
+
+.iconButton:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   NOTIFICATIONS
+   ========================================================================== */
+
+.notificationWrapper {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.notificationDot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
+.notificationPanel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-dropdown);
+  width: 330px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notificationCount {
+  display: inline-flex;
+  min-width: 22px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.notificationItem:last-child {
+  border-bottom: 0;
+}
+
+.notificationItem:hover {
+  background: var(--color-surface-subtle);
+}
+
+.notificationStatus {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.notificationItem strong {
+  display: block;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.notificationItem p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   DIVIDER
+   ========================================================================== */
+
+.divider {
+  width: 1px;
+  height: 28px;
+  flex: 0 0 1px;
+  margin-inline: var(--space-2);
+  background: var(--color-border);
+}
+
+/* ==========================================================================
+   PROFILE
+   ========================================================================== */
+
+.profileWrapper {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.profile {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.profile:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.profileInfo {
+  display: flex;
+  min-width: 70px;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.profileName {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.profileRole {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.profileChevron {
+  color: var(--color-text-muted);
+  transition: transform var(--transition-fast);
+}
+
+.profile[aria-expanded="true"] .profileChevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   PROFILE MENU
+   ========================================================================== */
+
+.profileMenu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-dropdown);
+  width: 220px;
+  overflow: hidden;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.profileMenuHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menuAvatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profileMenuHeader div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profileMenuHeader strong {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profileMenuHeader span {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.profileMenuItem {
+  display: flex;
+  width: 100%;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.profileMenuItem:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   RESPONSIVE — 1200px
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .header {
+    padding-inline: var(--space-6);
+  }
+
+  .searchWrapper {
+    flex-basis: 240px;
+    width: 240px;
+  }
+
+  .profileInfo {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — 900px
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .breadcrumb {
+    max-width: 180px;
+  }
+
+  .searchWrapper {
+    flex-basis: 220px;
+    width: 220px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — 768px
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .header {
+    min-height: 64px;
+    padding-inline: var(--space-4);
+  }
+
+  .right {
+    gap: var(--space-1);
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .searchWrapper {
+    flex-basis: 42px;
+    width: 42px;
+  }
+
+  .searchWrapperOpen {
+    flex-basis: min(240px, calc(100vw - 170px));
+    width: min(240px, calc(100vw - 170px));
+  }
+
+  .search {
+    width: 100%;
+    padding: 0 var(--space-2);
+    justify-content: flex-start;
+  }
+
+  .searchWrapper:not(.searchWrapperOpen) .search {
+    justify-content: center;
+  }
+
+  .searchText,
+  .shortcut {
+    display: none;
+  }
+
+  .searchWrapperOpen .searchInput {
+    display: block;
+  }
+
+  .searchIcon {
+    margin: 0;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .profile {
+    padding: 0;
+  }
+
+  .profileChevron {
+    display: none;
+  }
+
+  .notificationPanel {
+    position: fixed;
+    top: 72px;
+    right: var(--space-4);
+    width: min(330px, calc(100vw - var(--space-8)));
+  }
+
+  .profileMenu {
+    position: fixed;
+    top: 72px;
+    right: var(--space-4);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — 560px
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .searchWrapperOpen {
+    flex-basis: min(210px, calc(100vw - 130px));
+    width: min(210px, calc(100vw - 130px));
+  }
+
+  .searchShortcutActive {
+    min-width: 30px;
+    padding-inline: var(--space-1);
+    font-size: 8px;
+  }
+
+  .iconButton {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .profileInfo {
+    display: none;
+  }
+
+  .currentPage {
+    min-width: 58px;
+    height: 34px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — 400px
+   ========================================================================== */
+
+@media (max-width: 400px) {
+  .header {
+    padding-inline: var(--space-3);
+  }
+
+  .searchWrapperOpen {
+    flex-basis: min(190px, calc(100vw - 116px));
+    width: min(190px, calc(100vw - 116px));
+  }
+
+  .search {
+    gap: var(--space-1);
+  }
+
+  .searchShortcutActive {
+    display: none;
+  }
+
+  .currentPage {
+    min-width: 54px;
+    height: 32px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+}
